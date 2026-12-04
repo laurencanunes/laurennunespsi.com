@@ -12,35 +12,78 @@ import { CRP, INSTAGRAM_URL, SITE_URL } from "../consts";
 
 const title = "Sobre · Lauren Nunes";
 const description =
-  "Lauren Nunes é psicóloga graduada pela Unesp, com oito anos de atuação em Análise do Comportamento Aplicada (ABA) e atendimento clínico de crianças, adolescentes e adultos.";
+  "Lauren Nunes é psicóloga graduada pela Unesp e especialista em intervenções ABA, atuando desde 2017 com Análise do Comportamento Aplicada e no atendimento clínico de crianças, adolescentes e adultos.";
 
+/** Newest first. */
 const education = [
   {
-    title: "Graduação em Psicologia",
-    place: "Universidade Estadual Paulista (Unesp), campus Bauru",
+    period: "2022 – 2024",
+    title:
+      "Especialização em Intervenções ABA para Autismo e Deficiência Intelectual",
+    place: "CBI of Miami · Pós-graduação lato sensu",
   },
   {
-    title: "Pós-Graduação em Intervenção ABA para Autismo e Deficiência Intelectual",
-    place: "CBI of Miami",
+    period: "2015 – 2021",
+    title: "Bacharelado em Psicologia",
+    place: "Universidade Estadual Paulista (Unesp), campus Bauru",
   },
 ];
 
-/** Chronological, oldest first. */
-const timeline = [
+type TimelineItem = {
+  period: string;
+  title: string;
+  place: string;
+  detail?: string;
+  current?: boolean;
+};
+
+/** Newest first; `current` roles get the highlighted dot. */
+const timeline: TimelineItem[] = [
   {
-    period: "2017 – 2018",
-    title: "Estagiária",
-    place: "Clínica Bárbara Trevizan Guerra",
+    period: "2024 – hoje",
+    title: "Supervisora ABA",
+    place: "Tela Telessaúde · Remoto",
+    detail:
+      "Planejamento e supervisão de programas terapêuticos baseados em ABA.",
+    current: true,
   },
   {
-    period: "2024 – 2025",
+    period: "2021 – hoje",
     title: "Psicóloga clínica",
-    place: "CTO Sorocaba",
+    place: "Consultório próprio · São Paulo e online",
+    detail: "Psicoterapia comportamental com crianças, adolescentes e adultos.",
+    current: true,
   },
   {
-    period: "Hoje",
-    title: "Supervisora de programas terapêuticos baseados em ABA",
-    place: "Empresa de telessaúde, além de consultório particular",
+    period: "2022 – 2024",
+    title: "Psicóloga ABA",
+    place:
+      "Centro de Terapia Ocupacional & Terapias Integradas de Sorocaba (CTO)",
+  },
+  {
+    period: "2022 – 2023",
+    title: "Psicóloga clínica",
+    place: "AMAS Sorocaba",
+    detail: "Atendimento e acompanhamento de adultos com autismo.",
+  },
+  {
+    period: "2021 – 2022",
+    title: "Psicóloga infantil",
+    place: "SORRI-Bauru",
+    detail: "Intervenção ABA com crianças com deficiência intelectual.",
+  },
+  {
+    period: "2017 – 2022",
+    title: "Acompanhante terapêutica (AT)",
+    place: "Clínica Bárbara Trevizan Guerra · Bauru",
+    detail: "Mediação de aprendizagem com base em ABA.",
+  },
+  {
+    period: "2019",
+    title: "Estágio em Psicologia",
+    place: "APAE Bauru",
+    detail:
+      "Atendimentos individuais e em grupo de crianças com deficiência.",
   },
 ];
 
@@ -79,10 +122,14 @@ const schema = {
   name: "Lauren Nunes",
   jobTitle: "Psicóloga",
   url: new URL("/sobre/", SITE_URL).href,
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "Universidade Estadual Paulista (Unesp)",
-  },
+  alumniOf: [
+    {
+      "@type": "CollegeOrUniversity",
+      name: "Universidade Estadual Paulista (Unesp)",
+    },
+    { "@type": "EducationalOrganization", name: "CBI of Miami" },
+  ],
+  worksFor: { "@type": "Organization", name: "Tela Telessaúde" },
   knowsAbout: approaches.map((a) => `${a.name} (${a.short})`),
   sameAs: [INSTAGRAM_URL],
 };
@@ -111,16 +158,16 @@ const sectionTitle =
         </h1>
         <p class="mt-3 text-sm font-medium text-brand-muted">{CRP}</p>
         <p class="mt-7 max-w-[52ch] text-lg leading-relaxed text-brand-body">
-          Atua há oito anos com Análise do Comportamento Aplicada (ABA) em
+          Atua desde 2017 com Análise do Comportamento Aplicada (ABA) em
           contextos clínicos e educacionais, com foco em aprendizagem,
           desenvolvimento de habilidades adaptativas e promoção de interações
           sociais de crianças e adolescentes com Transtorno do Espectro Autista
           (TEA) e outros transtornos do neurodesenvolvimento.
         </p>
         <p class="mt-4 max-w-[52ch] text-lg leading-relaxed text-brand-body">
-          Atualmente, supervisiona programas terapêuticos baseados em ABA em uma
-          empresa de telessaúde e realiza atendimentos clínicos em consultório
-          particular com crianças, adolescentes e adultos.
+          Atualmente, supervisiona programas terapêuticos baseados em ABA na
+          Tela Telessaúde e realiza atendimentos clínicos em consultório
+          próprio com crianças, adolescentes e adultos.
         </p>
       </div>
 
@@ -161,7 +208,10 @@ const sectionTitle =
           {
             education.map((item) => (
               <li class="rounded-[18px] border border-brand-border p-6">
-                <p class="font-heading text-lg font-semibold leading-snug text-brand-dark">
+                <p class="text-sm font-semibold text-brand-eyebrow">
+                  {item.period}
+                </p>
+                <p class="mt-1 font-heading text-lg font-semibold leading-snug text-brand-dark">
                   {item.title}
                 </p>
                 <p class="mt-1.5 text-[15px] text-brand-muted">{item.place}</p>
@@ -176,14 +226,12 @@ const sectionTitle =
         <ol class="relative mt-8 border-l-2 border-brand-mint pl-8">
           {
             timeline.map((item, i) => (
-              <li class:list={["relative", i < timeline.length - 1 && "pb-10"]}>
+              <li class:list={["relative", i < timeline.length - 1 && "pb-9"]}>
                 <span
                   aria-hidden="true"
                   class:list={[
                     "absolute -left-[41px] top-1 h-4 w-4 rounded-full border-[3px] border-white",
-                    i === timeline.length - 1
-                      ? "bg-brand-primary"
-                      : "bg-brand-accent",
+                    item.current ? "bg-brand-primary" : "bg-brand-accent",
                   ]}
                 />
                 <p class="text-sm font-semibold text-brand-eyebrow">
@@ -193,6 +241,11 @@ const sectionTitle =
                   {item.title}
                 </p>
                 <p class="mt-1 text-[15px] text-brand-muted">{item.place}</p>
+                {item.detail && (
+                  <p class="mt-2 text-[15px] leading-relaxed text-brand-body">
+                    {item.detail}
+                  </p>
+                )}
               </li>
             ))
           }
