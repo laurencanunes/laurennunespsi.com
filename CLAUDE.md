@@ -27,6 +27,10 @@ strict + stylistic and `eslint-plugin-astro`). Formatting is Prettier
 (`.prettierrc.json`, with `prettier-plugin-astro` and
 `prettier-plugin-tailwindcss`, which sorts class lists using the theme in
 `src/styles/global.css`); `eslint-config-prettier` keeps ESLint out of layout.
+A husky pre-commit hook (`.husky/pre-commit`, installed by `npm install` via
+the `prepare` script) runs lint-staged: `eslint --fix` and `prettier --write`
+on staged files only (config in `package.json`), and blocks the commit on
+unfixable lint errors.
 `eslint-plugin-jsx-a11y` is left out because it does not support ESLint 10 yet.
 Verification is `npm run lint`, `npm run format:check` and `npm test`: `astro build`
 type-checks `.astro` files and validates every content-collection entry against

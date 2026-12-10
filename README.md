@@ -31,6 +31,9 @@ npm run lint      # lint .astro/.ts/.js with ESLint
 npm run format    # format with Prettier (sorts Tailwind classes too)
 ```
 
+Commits run ESLint and Prettier on the staged files through a pre-commit hook
+(husky + lint-staged), installed automatically by `npm install`.
+
 ## Add a new blog post
 
 1. Create a new `.md` file in `src/content/blog/` (the file name becomes the URL
