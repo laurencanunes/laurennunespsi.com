@@ -127,7 +127,7 @@ const faqs = [
     q: "Preciso de diagnóstico para começar?",
     a: "Não. Muita gente chega justamente com dúvidas sobre o que está acontecendo. Trabalhamos a partir das suas queixas concretas, com ou sem diagnóstico.",
   },
- {
+  {
     q: "Você trabalha com TCC?",
     a: "Não. Minha prática é fundamentada na Análise do Comportamento e orientada pela Terapia por Contingências de Reforçamento (TCR). Embora sejam parecidas, TCC e TCR não são a mesma coisa. Posso te explicar mais sobre isso no nosso bate-papo.",
   },
@@ -186,23 +186,17 @@ const sectionTitle =
 <BaseLayout wide ogImage={ogImage} schema={schema}>
   <!-- Hero -->
   <section id="top" class="px-6 pb-16 pt-16 md:px-11 lg:pt-20">
-    <div
-      class="mx-auto grid max-w-content grid-cols-1 items-center gap-14 lg:grid-cols-2"
-    >
+    <div class="mx-auto grid max-w-content grid-cols-1 items-center gap-14 lg:grid-cols-2">
       <div>
-        <p
-          class="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-brand-eyebrow"
-        >
+        <p class="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-brand-eyebrow">
           Psicoterapia online
         </p>
-        <h1
-          class="text-pretty font-heading text-hero font-bold text-brand-dark"
-        >
+        <h1 class="text-pretty font-heading text-hero font-bold text-brand-dark">
           Cuidado psicológico que atravessa a distância, onde você estiver.
         </h1>
         <p class="mt-6 max-w-[46ch] text-lg leading-relaxed text-brand-body">
-          Psicoterapia comportamental por videochamada.
-          Para quem vive no Brasil e para quem está recomeçando em outro país.
+          Psicoterapia comportamental por videochamada. Para quem vive no Brasil
+          e para quem está recomeçando em outro país.
         </p>
         <div class="mt-8 flex flex-wrap gap-3.5">
           <WhatsAppButton>Conversar no WhatsApp</WhatsAppButton>
@@ -213,23 +207,22 @@ const sectionTitle =
             Como funciona
           </a>
         </div>
-        <ul
-          class="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-brand-muted"
-        >
+        <ul class="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-brand-muted">
           <li>Atendimento 100% online</li>
-          <li aria-hidden="true" class="text-brand-border-strong">·</li>
+          <li aria-hidden="true" class="text-brand-border-strong">
+            ·
+          </li>
           <li>Sessões em português</li>
-          <li aria-hidden="true" class="text-brand-border-strong">·</li>
+          <li aria-hidden="true" class="text-brand-border-strong">
+            ·
+          </li>
           <li>Horários flexíveis</li>
         </ul>
       </div>
 
       <div class="relative p-4">
         <div class="absolute inset-0 rounded-3xl bg-brand-mint"></div>
-        <div
-          class="absolute -bottom-7 -left-7 h-[150px] w-[150px] rounded-[20px] bg-brand-card-yellow"
-        >
-        </div>
+        <div class="absolute -bottom-7 -left-7 h-[150px] w-[150px] rounded-[20px] bg-brand-card-yellow"></div>
         <Image
           src={profile}
           alt="Dra. Lauren Nunes, psicóloga."
@@ -246,16 +239,12 @@ const sectionTitle =
 
   <!-- Credentials strip -->
   <div class="border-y border-brand-line">
-    <ul
-      class="mx-auto grid max-w-content grid-cols-1 gap-px bg-brand-line sm:grid-cols-2 lg:grid-cols-4"
-    >
-      {
-        credentials.map((item) => (
-          <li class="bg-white px-8 py-6 text-sm font-medium text-brand-subtle">
-            {item}
-          </li>
-        ))
-      }
+    <ul class="mx-auto grid max-w-content grid-cols-1 gap-px bg-brand-line sm:grid-cols-2 lg:grid-cols-4">
+      {credentials.map((item) => (
+        <li class="bg-white px-8 py-6 text-sm font-medium text-brand-subtle">
+          {item}
+        </li>
+      ))}
     </ul>
   </div>
 
@@ -264,9 +253,7 @@ const sectionTitle =
     id="sobre"
     class="scroll-mt-20 border-t border-brand-line px-6 py-20 md:px-11"
   >
-    <div
-      class="mx-auto grid max-w-content grid-cols-1 items-start gap-14 lg:grid-cols-2"
-    >
+    <div class="mx-auto grid max-w-content grid-cols-1 items-start gap-14 lg:grid-cols-2">
       <Image
         src={workspace}
         alt="Lauren Nunes em seu escritório, onde atende as sessões online."
@@ -278,14 +265,10 @@ const sectionTitle =
       />
       <div>
         <p class={`mb-3.5 ${eyebrow}`}>Sobre mim</p>
-        <h2
-          class="mb-5 font-heading text-4xl font-bold leading-tight tracking-tight text-brand-dark"
-        >
+        <h2 class="mb-5 font-heading text-4xl font-bold leading-tight tracking-tight text-brand-dark">
           Olá, eu sou a Lauren
         </h2>
-        <div
-          class="flex flex-col gap-3.5 text-[17px] leading-relaxed text-brand-body"
-        >
+        <div class="flex flex-col gap-3.5 text-[17px] leading-relaxed text-brand-body">
           <p>
             Sou psicóloga clínica e trabalho com terapia comportamental e
             Análise do Comportamento Aplicada (ABA). Atendo pessoas que querem
@@ -315,30 +298,29 @@ const sectionTitle =
           O que podemos trabalhar em psicoterapia
         </h2>
         <p class="text-[17px] leading-relaxed text-brand-body">
-         Você não precisa saber exatamente o que está acontecendo ou chegar com um diagnóstico. Muitas vezes, a procura pela terapia começa apenas com a percepção de que algo tem causado sofrimento, se repetido ou se tornado difícil de lidar.
-
-        Abaixo estão algumas das demandas que aparecem com mais frequência no consultório.
-
+          Você não precisa saber exatamente o que está acontecendo ou chegar com
+          um diagnóstico. Muitas vezes, a procura pela terapia começa apenas com
+          a percepção de que algo tem causado sofrimento, se repetido ou se
+          tornado difícil de lidar. Abaixo estão algumas das demandas que
+          aparecem com mais frequência no consultório.
         </p>
       </div>
       <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          demands.map((item) => (
-            <article
-              class:list={[
-                "flex min-h-[196px] flex-col rounded-[20px] p-7",
-                item.fill,
-              ]}
-            >
-              <h3 class="mb-2.5 font-heading text-xl font-bold text-brand-dark">
-                {item.title}
-              </h3>
-              <p class="text-[15px] leading-relaxed text-brand-subtle">
-                {item.body}
-              </p>
-            </article>
-          ))
-        }
+        {demands.map((item) => (
+          <article
+            class:list={[
+              "flex min-h-[196px] flex-col rounded-[20px] p-7",
+              item.fill,
+            ]}
+          >
+            <h3 class="mb-2.5 font-heading text-xl font-bold text-brand-dark">
+              {item.title}
+            </h3>
+            <p class="text-[15px] leading-relaxed text-brand-subtle">
+              {item.body}
+            </p>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -356,21 +338,19 @@ const sectionTitle =
         </p>
       </div>
       <ol class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          steps.map((step, i) => (
-            <li class="rounded-[20px] border border-brand-border p-7 transition-colors hover:border-brand-accent">
-              <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-accent font-bold text-white">
-                {i + 1}
-              </span>
-              <h3 class="mb-2 mt-5 font-heading text-[19px] font-semibold text-brand-dark">
-                {step.title}
-              </h3>
-              <p class="text-[15px] leading-relaxed text-brand-muted">
-                {step.body}
-              </p>
-            </li>
-          ))
-        }
+        {steps.map((step, i) => (
+          <li class="rounded-[20px] border border-brand-border p-7 transition-colors hover:border-brand-accent">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-accent font-bold text-white">
+              {i + 1}
+            </span>
+            <h3 class="mb-2 mt-5 font-heading text-[19px] font-semibold text-brand-dark">
+              {step.title}
+            </h3>
+            <p class="text-[15px] leading-relaxed text-brand-muted">
+              {step.body}
+            </p>
+          </li>
+        ))}
       </ol>
     </div>
   </section>
@@ -380,46 +360,43 @@ const sectionTitle =
     id="abordagem"
     class="scroll-mt-20 bg-brand-dark px-6 py-20 text-brand-on-dark md:px-11"
   >
-    <div
-      class="mx-auto grid max-w-content grid-cols-1 items-start gap-12 lg:grid-cols-2"
-    >
+    <div class="mx-auto grid max-w-content grid-cols-1 items-start gap-12 lg:grid-cols-2">
       <div>
-        <p
-          class="mb-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-brand-on-dark-accent"
-        >
+        <p class="mb-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-brand-on-dark-accent">
           Abordagem
         </p>
-        <h2
-          class="mb-5 font-heading text-[38px] font-bold leading-[1.14] tracking-tight text-white"
-        >
-          Compreender como você aprendeu a viver, desconstruir e reconstruir novas possibilidades
+        <h2 class="mb-5 font-heading text-[38px] font-bold leading-[1.14] tracking-tight text-white">
+          Compreender como você aprendeu a viver, desconstruir e reconstruir
+          novas possibilidades
         </h2>
         <p class="mb-4 text-[17px] leading-relaxed text-brand-on-dark">
-        Meu trabalho é fundamentado na Análise do Comportamento e orientado pela Terapia por Contingências de Reforçamento (TCR).
-
-        Na terapia, busco compreender com você como sua história e suas experiências influenciam a forma como você age, pensa e sente hoje. Olhamos para os padrões que se repetem, o que os mantém e, principalmente, para novas formas de lidar com aquilo que tem sido difícil.
-
-        Cada processo é único e construído a partir da sua história, das suas necessidades e do que faz sentido para você.
-
+          Meu trabalho é fundamentado na Análise do Comportamento e orientado
+          pela Terapia por Contingências de Reforçamento (TCR). Na terapia,
+          busco compreender com você como sua história e suas experiências
+          influenciam a forma como você age, pensa e sente hoje. Olhamos para os
+          padrões que se repetem, o que os mantém e, principalmente, para novas
+          formas de lidar com aquilo que tem sido difícil. Cada processo é único
+          e construído a partir da sua história, das suas necessidades e do que
+          faz sentido para você.
         </p>
         <p class="text-[17px] leading-relaxed text-brand-on-dark">
-          A partir dessa compreensão, construímos mudanças possíveis para a sua realidade: ampliando repertórios, desenvolvendo autonomia e criando novas formas de lidar consigo,
-          com outras pessoas e com as situações da vida.
+          A partir dessa compreensão, construímos mudanças possíveis para a sua
+          realidade: ampliando repertórios, desenvolvendo autonomia e criando
+          novas formas de lidar consigo, com outras pessoas e com as situações
+          da vida.
         </p>
       </div>
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {
-          pillars.map((pillar) => (
-            <div class="rounded-[18px] border border-brand-on-dark-accent/25 bg-white/[0.07] p-6">
-              <h3 class="mb-2 font-heading text-[17px] font-semibold text-white">
-                {pillar.title}
-              </h3>
-              <p class="text-sm leading-relaxed text-brand-on-dark-muted">
-                {pillar.body}
-              </p>
-            </div>
-          ))
-        }
+        {pillars.map((pillar) => (
+          <div class="rounded-[18px] border border-brand-on-dark-accent/25 bg-white/[0.07] p-6">
+            <h3 class="mb-2 font-heading text-[17px] font-semibold text-white">
+              {pillar.title}
+            </h3>
+            <p class="text-sm leading-relaxed text-brand-on-dark-muted">
+              {pillar.body}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -441,16 +418,14 @@ const sectionTitle =
           rel="noopener"
           class="inline-flex min-h-[44px] items-center gap-3 rounded-2xl border border-brand-border bg-white px-6 py-3.5 text-[15px] font-semibold text-brand-primary transition-colors hover:border-brand-accent"
         >
-          <span aria-hidden="true" class="tracking-widest text-brand-star"
-            >★★★★★</span
-          >
+          <span aria-hidden="true" class="tracking-widest text-brand-star">
+            ★★★★★
+          </span>
           Avaliações no Google
         </a>
       </div>
       <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
-        <figure
-          class="flex flex-col gap-4 rounded-[20px] border border-brand-border bg-white p-7"
-        >
+        <figure class="flex flex-col gap-4 rounded-[20px] border border-brand-border bg-white p-7">
           <span
             aria-hidden="true"
             class="text-[15px] tracking-[0.12em] text-brand-star"
@@ -466,9 +441,7 @@ const sectionTitle =
           </figcaption>
         </figure>
 
-        <figure
-          class="flex flex-col gap-4 rounded-[20px] border border-brand-border bg-white p-7"
-        >
+        <figure class="flex flex-col gap-4 rounded-[20px] border border-brand-border bg-white p-7">
           <span
             aria-hidden="true"
             class="text-[15px] tracking-[0.12em] text-brand-star"
@@ -484,9 +457,7 @@ const sectionTitle =
           </figcaption>
         </figure>
 
-        <figure
-          class="flex flex-col gap-4 rounded-[20px] border border-brand-border bg-white p-7"
-        >
+        <figure class="flex flex-col gap-4 rounded-[20px] border border-brand-border bg-white p-7">
           <span
             aria-hidden="true"
             class="text-[15px] tracking-[0.12em] text-brand-star"
@@ -559,69 +530,58 @@ const sectionTitle =
 
   <!-- FAQ -->
   <section id="faq" class="scroll-mt-20 bg-brand-light px-6 py-20 md:px-11">
-    <div
-      class="mx-auto grid max-w-content grid-cols-1 items-start gap-12 lg:grid-cols-2"
-    >
+    <div class="mx-auto grid max-w-content grid-cols-1 items-start gap-12 lg:grid-cols-2">
       <div class="lg:sticky lg:top-6">
         <p class={`mb-3.5 ${eyebrow}`}>FAQ</p>
         <h2 class={`mb-3.5 ${sectionTitle}`}>Perguntas frequentes</h2>
         <p class="max-w-[34ch] text-base leading-relaxed text-brand-body">
-          Ficou com alguma dúvida que não está aqui? Me chama direto no WhatsApp.
+          Ficou com alguma dúvida que não está aqui? Me chama direto no
+          WhatsApp.
         </p>
       </div>
       <div class="flex flex-col gap-3">
-        {
-          faqs.map((faq) => (
-            <details class="group rounded-2xl border border-brand-border bg-white px-6 py-5">
-              <summary class="flex list-none items-center justify-between gap-5 text-[17px] font-semibold text-brand-dark [&::-webkit-details-marker]:hidden">
-                {faq.q}
-                <span
-                  aria-hidden="true"
-                  class="text-[22px] leading-none text-brand-accent transition-transform duration-200 group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <p class="mt-4 text-base leading-relaxed text-brand-muted">
-                {faq.a}
-              </p>
-            </details>
-          ))
-        }
+        {faqs.map((faq) => (
+          <details class="group rounded-2xl border border-brand-border bg-white px-6 py-5">
+            <summary class="flex list-none items-center justify-between gap-5 text-[17px] font-semibold text-brand-dark [&::-webkit-details-marker]:hidden">
+              {faq.q}
+              <span
+                aria-hidden="true"
+                class="text-[22px] leading-none text-brand-accent transition-transform duration-200 group-open:rotate-45"
+              >
+                +
+              </span>
+            </summary>
+            <p class="mt-4 text-base leading-relaxed text-brand-muted">
+              {faq.a}
+            </p>
+          </details>
+        ))}
       </div>
     </div>
   </section>
 
   <!-- Contato -->
   <section id="contato" class="scroll-mt-20 bg-brand-light px-6 pb-20 md:px-11">
-    <div
-      class="relative mx-auto max-w-content overflow-hidden rounded-[28px] bg-brand-accent px-8 py-16 text-center"
-    >
+    <div class="relative mx-auto max-w-content overflow-hidden rounded-[28px] bg-brand-accent px-8 py-16 text-center">
       <div
         aria-hidden="true"
         class="absolute -bottom-14 -left-10 h-[220px] w-[220px] rounded-full bg-white/10"
-      >
-      </div>
+      ></div>
       <div
         aria-hidden="true"
         class="absolute -right-8 -top-16 h-[180px] w-[180px] rounded-full bg-brand-card-yellow/25"
-      >
-      </div>
+      ></div>
       <div class="relative">
-        <h2
-          class="mx-auto max-w-[20ch] font-heading text-cta-title font-bold text-white"
-        >
+        <h2 class="mx-auto max-w-[20ch] font-heading text-cta-title font-bold text-white">
           Agende sua sessão
         </h2>
-        <p
-          class="mx-auto mt-4 max-w-[50ch] text-[17px] leading-relaxed text-brand-on-dark-bright"
-        >
+        <p class="mx-auto mt-4 max-w-[50ch] text-[17px] leading-relaxed text-brand-on-dark-bright">
           Me manda uma mensagem contando o que você procura e eu te respondo
           pessoalmente.
         </p>
-        <WhatsAppButton variant="inverted" class="mt-7"
-          >Falar no WhatsApp</WhatsAppButton
-        >
+        <WhatsAppButton variant="inverted" class="mt-7">
+          Falar no WhatsApp
+        </WhatsAppButton>
       </div>
     </div>
   </section>

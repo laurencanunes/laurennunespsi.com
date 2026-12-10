@@ -1,10 +1,10 @@
 ---
-title: 'Como cuidar da saúde mental no dia a dia'
+title: "Como cuidar da saúde mental no dia a dia"
 slug: como-cuidar-da-saude-mental-no-dia-a-dia
-description: 'Segundo post de exemplo com dicas simples e placeholders para o conteúdo real.'
+description: "Segundo post de exemplo com dicas simples e placeholders para o conteúdo real."
 pubDate: 2026-07-27
 updatedDate: 2026-07-28
-tags: ['dicas', 'autocuidado', 'saúde mental']
+tags: ["dicas", "autocuidado", "saúde mental"]
 draft: true
 ---
 

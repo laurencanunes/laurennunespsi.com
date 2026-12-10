@@ -38,8 +38,8 @@ npm run lint      # lint .astro/.ts/.js with ESLint
 
    ```markdown
    ---
-   title: 'Título do post'
-   description: 'Resumo curto para listagens e SEO.'
+   title: "Título do post"
+   description: "Resumo curto para listagens e SEO."
    pubDate: 2026-08-01
    # updatedDate: 2026-08-05   # optional
    # tags: ['tag-um', 'tag-dois']   # optional

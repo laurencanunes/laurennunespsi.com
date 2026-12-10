@@ -86,45 +86,42 @@ const sectionTitle =
 >
   <!-- Hero -->
   <section class="px-6 pb-16 pt-16 md:px-11 lg:pt-20">
-    <div
-      class="mx-auto grid max-w-content grid-cols-1 items-center gap-14 lg:grid-cols-2"
-    >
+    <div class="mx-auto grid max-w-content grid-cols-1 items-center gap-14 lg:grid-cols-2">
       <div>
-        <p
-          class="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-brand-eyebrow"
-        >
+        <p class="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-brand-eyebrow">
           Parceria TELA · Saúde Petrobras
         </p>
-        <h1
-          class="text-pretty font-heading text-hero font-bold text-brand-dark"
-        >
+        <h1 class="text-pretty font-heading text-hero font-bold text-brand-dark">
           Psicoterapia online para adultos segurados pelo Saúde Petrobras
         </h1>
         <p class="mt-6 max-w-[46ch] text-lg leading-relaxed text-brand-body">
-          Se você é beneficiário do Saúde Petrobras e está buscando acompanhamento psicológico, pode realizar sua psicoterapia online comigo por meio da parceria com a TELA. Os atendimentos são individuais, voltados a adultos e realizados por videochamada, com horários que se adaptem à sua rotina.
+          Se você é beneficiário do Saúde Petrobras e está buscando
+          acompanhamento psicológico, pode realizar sua psicoterapia online
+          comigo por meio da parceria com a TELA. Os atendimentos são
+          individuais, voltados a adultos e realizados por videochamada, com
+          horários que se adaptem à sua rotina.
         </p>
         <div class="mt-8 flex flex-wrap gap-3.5">
-          <WhatsAppButton href={TELA_WHATSAPP_URL}
-            >Conversar no WhatsApp</WhatsAppButton
-          >
+          <WhatsAppButton href={TELA_WHATSAPP_URL}>
+            Conversar no WhatsApp
+          </WhatsAppButton>
         </div>
-        <ul
-          class="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-brand-muted"
-        >
+        <ul class="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-brand-muted">
           <li>Atendimento 100% online</li>
-          <li aria-hidden="true" class="text-brand-border-strong">·</li>
+          <li aria-hidden="true" class="text-brand-border-strong">
+            ·
+          </li>
           <li>Psicoterapia individual para adultos</li>
-          <li aria-hidden="true" class="text-brand-border-strong">·</li>
+          <li aria-hidden="true" class="text-brand-border-strong">
+            ·
+          </li>
           <li>Horários flexíveis</li>
         </ul>
       </div>
 
       <div class="relative p-4">
         <div class="absolute inset-0 rounded-3xl bg-brand-mint"></div>
-        <div
-          class="absolute -bottom-7 -left-7 h-[150px] w-[150px] rounded-[20px] bg-brand-card-yellow"
-        >
-        </div>
+        <div class="absolute -bottom-7 -left-7 h-[150px] w-[150px] rounded-[20px] bg-brand-card-yellow"></div>
         <Image
           src={profile}
           alt="Lauren Nunes, psicóloga."
@@ -141,9 +138,7 @@ const sectionTitle =
 
   <!-- Origem do encaminhamento -->
   <div class="border-y border-brand-line bg-brand-light">
-    <div
-      class="mx-auto flex max-w-content flex-wrap items-center justify-between gap-x-12 gap-y-7 px-6 py-9 md:px-11"
-    >
+    <div class="mx-auto flex max-w-content flex-wrap items-center justify-between gap-x-12 gap-y-7 px-6 py-9 md:px-11">
       <p class="max-w-[34ch] text-sm leading-relaxed text-brand-muted">
         Atendimento realizado em parceria com a empresa TELA a segurados do
         plano Saúde Petrobras.
@@ -173,9 +168,7 @@ const sectionTitle =
       <div class="max-w-[720px]">
         <p class={`mb-3.5 ${eyebrow}`}>Sobre mim</p>
         <h2 class={`mb-5 ${sectionTitle}`}>Olá, eu sou a Lauren</h2>
-        <div
-          class="flex flex-col gap-3.5 text-[17px] leading-relaxed text-brand-body"
-        >
+        <div class="flex flex-col gap-3.5 text-[17px] leading-relaxed text-brand-body">
           <p>
             Sou psicóloga clínica, CRP 06/172464, e atendo adultos em
             psicoterapia individual online. Meu trabalho parte da abordagem
@@ -209,57 +202,51 @@ const sectionTitle =
         </p>
       </div>
       <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          offers.map((item) => (
-            <article
-              class:list={[
-                "flex min-h-[196px] flex-col rounded-[20px] p-7",
-                item.fill,
-              ]}
-            >
-              <h3 class="mb-2.5 font-heading text-xl font-bold text-brand-dark">
-                {item.title}
-              </h3>
-              <p class="text-[15px] leading-relaxed text-brand-subtle">
-                {item.body}
-              </p>
-            </article>
-          ))
-        }
+        {offers.map((item) => (
+          <article
+            class:list={[
+              "flex min-h-[196px] flex-col rounded-[20px] p-7",
+              item.fill,
+            ]}
+          >
+            <h3 class="mb-2.5 font-heading text-xl font-bold text-brand-dark">
+              {item.title}
+            </h3>
+            <p class="text-[15px] leading-relaxed text-brand-subtle">
+              {item.body}
+            </p>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
   <!-- Contato -->
   <section class="bg-brand-light px-6 py-20 md:px-11">
-    <div
-      class="relative mx-auto max-w-content overflow-hidden rounded-[28px] bg-brand-accent px-8 py-16 text-center"
-    >
+    <div class="relative mx-auto max-w-content overflow-hidden rounded-[28px] bg-brand-accent px-8 py-16 text-center">
       <div
         aria-hidden="true"
         class="absolute -bottom-14 -left-10 h-[220px] w-[220px] rounded-full bg-white/10"
-      >
-      </div>
+      ></div>
       <div
         aria-hidden="true"
         class="absolute -right-8 -top-16 h-[180px] w-[180px] rounded-full bg-brand-card-yellow/25"
-      >
-      </div>
+      ></div>
       <div class="relative">
-        <h2
-          class="mx-auto max-w-[24ch] font-heading text-cta-title font-bold text-white"
-        >
+        <h2 class="mx-auto max-w-[24ch] font-heading text-cta-title font-bold text-white">
           Quer iniciar seu acompanhamento?
         </h2>
-        <p
-          class="mx-auto mt-4 max-w-[50ch] text-[17px] leading-relaxed text-brand-on-dark-bright"
-        >
-          Mande uma mensagem no WhatsApp da TELA e
-          agende seu primeiro atendimento.
+        <p class="mx-auto mt-4 max-w-[50ch] text-[17px] leading-relaxed text-brand-on-dark-bright">
+          Mande uma mensagem no WhatsApp da TELA e agende seu primeiro
+          atendimento.
         </p>
-        <WhatsAppButton variant="inverted" href={TELA_WHATSAPP_URL} class="mt-7"
-          >Falar no WhatsApp da TELA</WhatsAppButton
+        <WhatsAppButton
+          variant="inverted"
+          href={TELA_WHATSAPP_URL}
+          class="mt-7"
         >
+          Falar no WhatsApp da TELA
+        </WhatsAppButton>
       </div>
     </div>
   </section>

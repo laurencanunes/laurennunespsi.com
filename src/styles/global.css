@@ -7,7 +7,7 @@
  * would push an @import past the first style rule, where browsers ignore it.
  */
 
-@import 'tailwindcss';
+@import "tailwindcss";
 
 /*
  * Tailwind theme — single source of truth for brand tokens (colors from the
@@ -43,8 +43,8 @@
   --color-brand-card-pink: #e3bfc4;
   --color-brand-card-purple: #cdb9ef;
 
-  --font-sans: Poppins, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-heading: Poppins, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: Poppins, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: Poppins, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --text-hero: clamp(2.5rem, 3.6vw, 3.625rem);
   --text-hero--line-height: 1.07;

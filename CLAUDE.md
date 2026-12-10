@@ -88,7 +88,7 @@ listed at `/blog`; `draft: true` entries are filtered out in
 
 **Slugs are decoupled from filenames**: Markdown filenames are English, and the
 public URL comes from an optional `slug` frontmatter field, which the `glob()`
-loader uses as the entry `id`. It is deliberately *not* declared in the Zod
+loader uses as the entry `id`. It is deliberately _not_ declared in the Zod
 schema.
 
 ### Blog is built but not linked
