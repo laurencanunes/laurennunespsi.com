@@ -30,13 +30,13 @@ const education = [
   },
 ];
 
-type TimelineItem = {
+interface TimelineItem {
   period: string;
   title: string;
   place: string;
   detail?: string;
   current?: boolean;
-};
+}
 
 /** Newest first; `current` roles get the highlighted dot. */
 const timeline: TimelineItem[] = [

@@ -285,7 +285,9 @@ const footerNav = [
         try {
           if (fromAd) sessionStorage.setItem(KEY, "1");
           else fromAd = sessionStorage.getItem(KEY) === "1";
-        } catch {}
+        } catch {
+          // Storage is unavailable (e.g. blocked cookies); fall back to the URL only.
+        }
         if (!fromAd) return;
         for (const a of document.querySelectorAll("a[href]")) {
           const adUrl = adUrls[a.getAttribute("href")];
