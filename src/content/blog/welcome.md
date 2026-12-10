@@ -4,7 +4,7 @@ slug: bem-vindo-ao-blog
 description: 'Primeiro post de exemplo — um espaço para reflexões sobre saúde mental e bem-estar.'
 pubDate: 2026-07-20
 tags: ['bem-estar', 'saúde mental']
-draft: false
+draft: true
 ---
 
 Este é um post de exemplo para dar vida ao blog desde o primeiro build. Substitua

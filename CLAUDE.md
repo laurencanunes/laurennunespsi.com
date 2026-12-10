@@ -79,7 +79,9 @@ schemas. Example: `src/content/pages/about.md` with `slug: sobre` serves
 
 ### Blog is built but not linked
 
-The `/blog` routes build and work, but the blog is hidden from the site: the nav
+`/blog/` and the post pages are only built when at least one post has
+`draft: false` (hence the `[...index].astro` rest route); today every post is a
+draft. The blog is also hidden from the site: the nav
 and footer entries in `BaseLayout.astro` are commented out, and the homepage
 blog section is gated behind `posts.length > 10` in `index.astro`. Re-enabling
 means touching all three places.

@@ -5,7 +5,7 @@ description: 'Segundo post de exemplo com dicas simples e placeholders para o co
 pubDate: 2026-07-27
 updatedDate: 2026-07-28
 tags: ['dicas', 'autocuidado', 'saúde mental']
-draft: false
+draft: true
 ---
 
 Outro post de exemplo, publicado depois do primeiro, para que a ordenação por
