@@ -134,8 +134,11 @@ const faqs = [
   },
 ];
 
-/** Same portrait as the default link preview in BaseLayout. */
-const ogImage = await getOgImage(portrait);
+/*
+ * Link preview: the same portrait as the hero. It is a tall 9:16 shot with
+ * empty sky above her, so the square crop is centred, not top-aligned.
+ */
+const ogImage = await getOgImage(profile, "center");
 
 const schema = {
   "@context": "https://schema.org",
