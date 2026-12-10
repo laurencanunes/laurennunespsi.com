@@ -16,15 +16,19 @@ npm run preview  # serve the production build
 npm test         # build, then run the Vitest suite against dist/
 npm run test:dist  # rerun the tests on the existing dist/ without rebuilding
 npm run lint       # ESLint over .astro/.ts/.js (lint:fix to autofix)
+npm run format     # Prettier, in place (format:check only reports)
 ```
 
 If a build fails with a syntax or engine error, check `node --version`; only if
 it is below 26, prefix the command with `eval "$(mise env -s bash)" &&`.
 
 Linting is ESLint (flat config in `eslint.config.js`: `typescript-eslint`
-strict + stylistic and `eslint-plugin-astro`); there is no formatter.
+strict + stylistic and `eslint-plugin-astro`). Formatting is Prettier
+(`.prettierrc.json`, with `prettier-plugin-astro` and
+`prettier-plugin-tailwindcss`, which sorts class lists using the theme in
+`src/styles/global.css`); `eslint-config-prettier` keeps ESLint out of layout.
 `eslint-plugin-jsx-a11y` is left out because it does not support ESLint 10 yet.
-Verification is `npm run lint` plus `npm test`: `astro build`
+Verification is `npm run lint`, `npm run format:check` and `npm test`: `astro build`
 type-checks `.astro` files and validates every content-collection entry against
 its Zod schema, then Vitest (`tests/*.test.ts`) parses the built HTML in `dist/`
 and checks titles, descriptions, canonicals/`og:url` (absolute, trailing slash),
@@ -32,7 +36,7 @@ and checks titles, descriptions, canonicals/`og:url` (absolute, trailing slash),
 internal links/assets/`#fragment` targets, that WhatsApp/Instagram links come
 from `src/consts.ts`, and that drafts are not built. Tests discover pages from
 `dist/`, so a new page is covered automatically. CI (`deploy.yml`) runs
-`npm run lint` and `npm test` in a `test` job that the deploy depends on.
+`npm run lint`, `npm run format:check` and `npm test` in a `test` job that the deploy depends on.
 
 ## Architecture
 

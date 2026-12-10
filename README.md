@@ -28,6 +28,7 @@ Other scripts:
 npm run build     # production build into dist/
 npm run preview   # preview the production build locally
 npm run lint      # lint .astro/.ts/.js with ESLint
+npm run format    # format with Prettier (sorts Tailwind classes too)
 ```
 
 ## Add a new blog post
