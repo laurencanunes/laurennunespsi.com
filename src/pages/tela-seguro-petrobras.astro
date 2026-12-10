@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import WhatsAppButton from "../components/WhatsAppButton.astro";
 import { getOgImage } from "../og-image";
+import { personRef } from "../schema";
 import profile from "../assets/dra-lauren-nunes.png";
 import telaLogo from "../assets/tela-logo.png";
 import saudePetrobrasLogo from "../assets/saude-petrobras-logo.png";
@@ -53,6 +54,7 @@ const schema = {
   "@context": "https://schema.org",
   "@type": ["Psychologist", "ProfessionalService"],
   name: "Lauren Nunes — Psicóloga",
+  founder: personRef,
   description:
     "Psicoterapia individual online para adultos, em português. Atendimento a segurados do Saúde Petrobras em parceria com a empresa TELA.",
   telephone: "+5511956602498",

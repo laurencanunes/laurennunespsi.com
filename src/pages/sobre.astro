@@ -10,6 +10,7 @@ import WhatsAppButton from "../components/WhatsAppButton.astro";
 import portrait from "../assets/psicologa-lauren-nunes.jpg";
 import { CRP, INSTAGRAM_URL, SITE_URL } from "../consts";
 import { getOgImage } from "../og-image";
+import { PERSON_ID, practiceRef } from "../schema";
 
 const title = "Sobre Lauren Nunes · Psicóloga CRP 06/172464";
 const description =
@@ -109,6 +110,7 @@ const countries = ["Canadá", "Filipinas", "Suíça", "Portugal"];
 const schema = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": PERSON_ID,
   name: "Lauren Nunes",
   jobTitle: "Psicóloga",
   url: new URL("/sobre/", SITE_URL).href,
@@ -119,7 +121,10 @@ const schema = {
     },
     { "@type": "EducationalOrganization", name: "CBI of Miami" },
   ],
-  worksFor: { "@type": "Organization", name: "Tela Telessaúde" },
+  worksFor: [
+    practiceRef,
+    { "@type": "Organization", name: "Tela Telessaúde" },
+  ],
   knowsAbout: approaches.map((a) => `${a.name} (${a.short})`),
   sameAs: [INSTAGRAM_URL],
 };

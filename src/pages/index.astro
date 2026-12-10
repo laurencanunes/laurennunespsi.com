@@ -5,7 +5,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import profile from "../assets/dra-lauren-nunes.png";
 import workspace from "../assets/lauren-psicologa-escritorio.png";
 import WhatsAppButton from "../components/WhatsAppButton.astro";
-import { GOOGLE_REVIEWS_URL, INSTAGRAM_URL, WHATSAPP_NUMBER } from "../consts";
+import portrait from "../assets/psicologa-lauren-nunes.jpg";
+import {
+  GOOGLE_REVIEWS_URL,
+  INSTAGRAM_URL,
+  SITE_URL,
+  WHATSAPP_NUMBER,
+} from "../consts";
+import { getOgImage } from "../og-image";
+import { PRACTICE_ID, personRef } from "../schema";
 
 const posts = (await getCollection("blog", ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
@@ -126,13 +134,19 @@ const faqs = [
   },
 ];
 
+/** Same portrait as the default link preview in BaseLayout. */
+const ogImage = await getOgImage(portrait);
+
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": ["Psychologist", "ProfessionalService"],
-      "@id": "#lauren",
+      "@id": PRACTICE_ID,
       name: "Lauren Nunes — Psicóloga",
+      url: new URL("/", SITE_URL).href,
+      image: new URL(ogImage, SITE_URL).href,
+      founder: personRef,
       description:
         "Psicoterapia online em português com abordagem comportamental e Análise do Comportamento Aplicada (ABA), para adultos, adolescentes e famílias.",
       telephone: `+${WHATSAPP_NUMBER}`,
@@ -167,7 +181,7 @@ const sectionTitle =
   "font-heading text-[38px] font-bold leading-[1.14] tracking-tight text-brand-dark";
 ---
 
-<BaseLayout wide schema={schema}>
+<BaseLayout wide ogImage={ogImage} schema={schema}>
   <!-- Hero -->
   <section id="top" class="px-6 pb-16 pt-16 md:px-11 lg:pt-20">
     <div
