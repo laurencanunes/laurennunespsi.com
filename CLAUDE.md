@@ -13,15 +13,22 @@ prefix (there is no nvm on this machine):
 npm run dev      # dev server on http://localhost:4321
 npm run build    # static build into dist/
 npm run preview  # serve the production build
+npm test         # build, then run the Vitest suite against dist/
+npm run test:dist  # rerun the tests on the existing dist/ without rebuilding
 ```
 
 If a build fails with a syntax or engine error, check `node --version`; only if
 it is below 26, prefix the command with `eval "$(mise env -s bash)" &&`.
 
-There is no test suite, linter, or formatter configured. `npm run build` is the
-only verification step — it type-checks `.astro` files and validates every
-content-collection entry against its Zod schema, so a schema violation or a bad
-frontmatter field fails the build.
+There is no linter or formatter. Verification is `npm test`: `astro build`
+type-checks `.astro` files and validates every content-collection entry against
+its Zod schema, then Vitest (`tests/*.test.ts`) parses the built HTML in `dist/`
+and checks titles, descriptions, canonicals/`og:url` (absolute, trailing slash),
+`og:image`, JSON-LD (`@id` references, FAQPage matching the visible FAQ),
+internal links/assets/`#fragment` targets, that WhatsApp/Instagram links come
+from `src/consts.ts`, and that drafts are not built. Tests discover pages from
+`dist/`, so a new page is covered automatically. CI (`deploy.yml`) runs
+`npm test` in a `test` job that the deploy depends on.
 
 ## Architecture
 
