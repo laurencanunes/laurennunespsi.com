@@ -5,8 +5,9 @@ import { z } from 'astro/zod';
 /*
  * Filenames are in English; the public URL comes from the optional `slug`
  * frontmatter field, which the glob loader uses as the entry `id` (so it is
- * deliberately absent from the schemas below). Without it the filename is
- * used, so `about.md` + `slug: sobre` serves /sobre.
+ * deliberately absent from the schema below). Without it the filename is
+ * used, so `welcome.md` + `slug: bem-vindo-ao-blog` serves
+ * /blog/bem-vindo-ao-blog.
  */
 
 const blog = defineCollection({
@@ -21,16 +22,4 @@ const blog = defineCollection({
   }),
 });
 
-/** Standalone content pages served at the site root, e.g. /sobre. */
-const pages = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    /** Optional <h1>, when it should differ from the <title> tag. */
-    heading: z.string().optional(),
-    draft: z.boolean().optional().default(false),
-  }),
-});
-
-export const collections = { blog, pages };
+export const collections = { blog };

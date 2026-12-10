@@ -5,19 +5,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 Node 26 (current LTS) is required (`.nvmrc`, `engines` in `package.json`).
-Astro will not run on older majors. Since each tool call gets a fresh shell, run
-`nvm use` in the same command — it reads `.nvmrc` (mise users: `mise` picks up
-`.nvmrc` too, e.g. `eval "$(mise env -s bash)" && npm run build`):
+Astro will not run on older majors. Node is managed by mise, which already puts
+Node 26 on the PATH in every shell — run npm directly, with no version-manager
+prefix (there is no nvm on this machine):
 
 ```bash
-nvm use && npm run dev      # dev server on http://localhost:4321
-nvm use && npm run build    # static build into dist/
-nvm use && npm run preview  # serve the production build
+npm run dev      # dev server on http://localhost:4321
+npm run build    # static build into dist/
+npm run preview  # serve the production build
 ```
 
-Drop the `nvm use &&` prefix only after confirming `node --version` is already
-26+ in that same call — an environment whose nvm default points at an older
-version will otherwise fail with a confusing syntax or engine error.
+If a build fails with a syntax or engine error, check `node --version`; only if
+it is below 26, prefix the command with `eval "$(mise env -s bash)" &&`.
 
 There is no test suite, linter, or formatter configured. `npm run build` is the
 only verification step — it type-checks `.astro` files and validates every
@@ -58,24 +57,28 @@ consts (`eyebrow`, `sectionTitle`); reuse them for new sections.
 - `src/layouts/BaseLayout.astro` — the only HTML shell: head/SEO/canonical/OG,
   JSON-LD injection via the `schema` prop, header, footer. `wide` renders a
   full-bleed `<main>` for the landing page; the default wraps content in a
-  centred `max-w-3xl` column for Markdown pages.
+  centred `max-w-3xl` column (used by blog posts).
 - `src/layouts/BlogPost.astro` — wraps `BaseLayout` for individual posts.
 
-### Content collections
+### Standalone pages
 
-`src/content.config.ts` defines two collections (Content Layer API, `glob()`
-loaders; entries are addressed by `entry.id` and rendered with `render(entry)`):
+Root-level pages are plain `.astro` files in `src/pages/` (`sobre.astro`,
+`tela-seguro-petrobras.astro`), each built on `BaseLayout` with its copy in
+typed arrays in the frontmatter, like the landing page. There is no Markdown
+collection for them.
 
-- `blog` → rendered by `src/pages/blog/[slug].astro`, listed at `/blog`.
-- `pages` → standalone root-level pages rendered by `src/pages/[slug].astro`.
+### Blog content collection
 
-Both filter out `draft: true` entries in `getStaticPaths`/`getCollection`.
+`src/content.config.ts` defines a single `blog` collection (Content Layer API,
+`glob()` loader; entries are addressed by `entry.id` and rendered with
+`render(entry)`). Posts are rendered by `src/pages/blog/[slug].astro` and
+listed at `/blog`; `draft: true` entries are filtered out in
+`getStaticPaths`/`getCollection`.
 
 **Slugs are decoupled from filenames**: Markdown filenames are English, and the
 public URL comes from an optional `slug` frontmatter field, which the `glob()`
 loader uses as the entry `id`. It is deliberately *not* declared in the Zod
-schemas. Example: `src/content/pages/about.md` with `slug: sobre` serves
-`/sobre`.
+schema.
 
 ### Blog is built but not linked
 
