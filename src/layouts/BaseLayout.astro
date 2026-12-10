@@ -17,10 +17,12 @@ import logo from "../assets/logo-dra-lauren.png";
 import WhatsAppButton from "../components/WhatsAppButton.astro";
 import {
   CRP,
+  GOOGLE_ADS_CLICK_PARAMS,
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
   SITE_URL,
   WHATSAPP_DISPLAY,
+  WHATSAPP_AD_URLS,
   WHATSAPP_URL,
 } from "../consts";
 
@@ -254,5 +256,32 @@ const footerNav = [
         </p>
       </div>
     </footer>
+
+    {
+      /* Google Ads source marker: a landing URL carrying a click ID flags the
+        browser session as ad traffic, and every WhatsApp link then pre-fills a
+        message saying the visitor found the site on Google. Runs after the
+        markup so all links exist. Only a "1" flag is stored — never the click
+        ID — and if sessionStorage is blocked the current URL still decides. */
+    }
+    <script
+      is:inline
+      define:vars={{ adParams: GOOGLE_ADS_CLICK_PARAMS, adUrls: WHATSAPP_AD_URLS }}
+    >
+      (() => {
+        const KEY = "fromGoogleAds";
+        const query = new URLSearchParams(location.search);
+        let fromAd = adParams.some((p) => query.has(p));
+        try {
+          if (fromAd) sessionStorage.setItem(KEY, "1");
+          else fromAd = sessionStorage.getItem(KEY) === "1";
+        } catch {}
+        if (!fromAd) return;
+        for (const a of document.querySelectorAll("a[href]")) {
+          const adUrl = adUrls[a.getAttribute("href")];
+          if (adUrl) a.href = adUrl;
+        }
+      })();
+    </script>
   </body>
 </html>
