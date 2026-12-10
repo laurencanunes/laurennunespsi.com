@@ -4,11 +4,12 @@
  * because the layout (portrait hero, timeline, countries band) needs structured
  * data. Edit the arrays below to change the copy.
  */
-import { Image, getImage } from "astro:assets";
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import WhatsAppButton from "../components/WhatsAppButton.astro";
 import portrait from "../assets/psicologa-lauren-nunes.jpg";
 import { CRP, INSTAGRAM_URL, SITE_URL } from "../consts";
+import { getOgImage } from "../og-image";
 
 const title = "Sobre · Lauren Nunes";
 const description =
@@ -100,19 +101,8 @@ const approaches = [
   },
 ];
 
-/*
- * Link-preview thumbnail (WhatsApp, Instagram, etc.). A square JPEG: WhatsApp
- * shows link previews as a square crop and ignores images over ~300 KB.
- */
-const ogImage = await getImage({
-  src: portrait,
-  width: 800,
-  height: 800,
-  fit: "cover",
-  position: "top",
-  format: "jpg",
-  quality: 80,
-});
+/** Link-preview thumbnail; see src/og-image.ts. */
+const ogImage = await getOgImage(portrait);
 
 const countries = ["Canadá", "Filipinas", "Suíça", "Portugal"];
 
@@ -142,7 +132,8 @@ const sectionTitle =
   wide
   title={title}
   description={description}
-  ogImage={ogImage.src}
+  ogImage={ogImage}
+  ogImageAlt="Psicóloga Lauren Nunes"
   schema={schema}
 >
   <!-- Hero -->

@@ -14,6 +14,8 @@ import poppins400 from "@fontsource/poppins/files/poppins-latin-400-normal.woff2
 import poppins700 from "@fontsource/poppins/files/poppins-latin-700-normal.woff2?url";
 import "../styles/global.css";
 import logo from "../assets/logo-dra-lauren.png";
+import defaultOgPortrait from "../assets/psicologa-lauren-nunes.jpg";
+import { OG_IMAGE_SIZE, getOgImage } from "../og-image";
 import WhatsAppButton from "../components/WhatsAppButton.astro";
 import {
   CRP,
@@ -29,7 +31,9 @@ import {
 interface Props {
   title?: string;
   description?: string;
+  /** Link-preview image URL from `getOgImage()`; defaults to Lauren's portrait. */
   ogImage?: string;
+  ogImageAlt?: string;
   /** Landing pages render full-bleed sections; content pages get a centred column. */
   wide?: boolean;
   /** Extra JSON-LD to inject into <head>. */
@@ -46,6 +50,7 @@ const {
   title = "Lauren Nunes Psicóloga · Terapia online",
   description = "Psicóloga online em português para brasileiros no exterior e no Brasil. TDAH em adultos, autismo, ansiedade e adaptação à imigração.",
   ogImage,
+  ogImageAlt = "Lauren Nunes, psicóloga.",
   wide = false,
   schema,
   whatsappHref = WHATSAPP_URL,
@@ -53,6 +58,10 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+const ogImageUrl = new URL(
+  ogImage ?? (await getOgImage(defaultOgPortrait)),
+  SITE_URL,
+).href;
 
 const nav = [
   { href: "/sobre/", label: "Sobre" },
@@ -90,12 +99,13 @@ const footerNav = [
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Lauren Nunes Psicóloga" />
-    {
-      ogImage && (
-        <meta property="og:image" content={new URL(ogImage, SITE_URL).href} />
-      )
-    }
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content={String(OG_IMAGE_SIZE)} />
+    <meta property="og:image:height" content={String(OG_IMAGE_SIZE)} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    {/* The preview image is square, so the small card fits it. */}
+    <meta name="twitter:card" content="summary" />
     {
       /* Only the two weights that cover most above-the-fold text: 400 (body) and
         700 (hero h1). 500/600 are nav and eyebrow text, small enough that the
